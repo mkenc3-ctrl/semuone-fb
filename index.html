@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://kejugenyruuebbgemchj.supabase.co; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="fb.webmanifest">
+<link rel="apple-touch-icon" href="fb-180.png">
+<meta name="apple-mobile-web-app-title" content="의견함">
+<meta name="theme-color" content="#ffffff">
+<title>세무ONE 의견함</title>
+<style>
+  :root { --g: #1F4A3A; --line: #D5DCD8; --muted: #5F6964; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F3F5F4; color: #222; font: 15px/1.6 "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  header { background: #fff; border-bottom: 3px solid var(--g); padding: 12px 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 2; }
+  h1 { font-size: 20px; margin: 0; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .row button { flex: 0 0 auto; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 14px; }
+  .bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  button { font: 14px "Noto Sans KR", "Malgun Gothic", sans-serif; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.on, button.pri { background: var(--g); color: #fff; border-color: var(--g); }
+  .new-alert { display: none; background: #FFF1C9; border: 2px solid #B8860B; padding: 10px 14px; margin-bottom: 10px; font-weight: 600; }
+  .card { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--line); padding: 10px 12px; margin-bottom: 10px; }
+  .card.st-새 { border-left-color: #C0392B; }
+  .card.st-확인 { border-left-color: #B8860B; }
+  .card.st-처리 { border-left-color: #2E6DB4; }
+  .card.st-끝 { border-left-color: #3E7861; opacity: .85; }
+  .tag { display: inline-block; font-size: 13px; padding: 0 7px; border: 1px solid var(--line); margin-right: 4px; }
+  .tag.st { font-weight: 700; }
+  .body { white-space: pre-wrap; margin: 6px 0; font-size: 16px; }
+  textarea { width: 100%; font: 15px "Noto Sans KR", "Malgun Gothic", sans-serif; padding: 8px; border: 1px solid #B9C2BD; min-height: 70px; }
+  select { font: 14px "Noto Sans KR", "Malgun Gothic", sans-serif; padding: 5px; min-height: 36px; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+  #err { color: #A33; }
+  #phone { background: #fff; border: 1px solid var(--line); padding: 10px 12px; margin-bottom: 12px; }
+  #phone ol { margin: 8px 0; padding-left: 22px; }
+  .warn { color: #8A3A12; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>세무ONE 의견함</h1>
+  <span class="muted" id="state">불러오는 중…</span>
+  <span style="flex:1"></span>
+  
+  <button id="reload">지금 다시 보기</button>
+</header>
+<div class="wrap">
+  <div class="new-alert" id="alert" role="alert"></div>
+  <p class="muted">공개 체험판에서 「개발자에게 의견 보내기」로 온 글입니다. 답을 적고 상태를 고른 뒤 「저장」하면 보낸 분 화면에 보입니다.</p>
+  <div id="phone"><b>이 휴대폰에 알림</b> — <span id="pushSt">확인 중…</span><div class="row"><button id="instBtn">휴대폰 바탕화면에 설치</button><button id="pushOn" class="pri" hidden>이 휴대폰에 알림 켜기</button><button id="pushOff" hidden>알림 끄기</button></div><p id="instHelp" class="muted" hidden></p></div>
+  <p id="err"></p>
+  <div class="bar" id="filt"></div>
+  <div id="list"></div>
+</div>
+<script src="fbadmin.js"></script>
+</body>
+</html>
